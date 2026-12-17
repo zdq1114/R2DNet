@@ -1,14 +1,13 @@
-# R2DNet
+# R2DNet: Learning High-Resolution Land Cover From Coarse Labels Through Reliable Region Diffusion
 
 R2DNet is a weakly supervised semantic segmentation pipeline for refining coarse land-cover labels with high-resolution remote-sensing imagery. 
 
 ![R2DNet framework](assets/framework.png)
 
-- a full-resolution residual pyramid (RP) segmentation network;
+- a resolution-preserving (RP) segmentation network;
 - offline reliable region generation (RRG) from FastSLIC partitions and
   global single-nearest-neighbor spectral consistency;
-- online semantic region diffusion (SRD) during training;
-- sliding-window inference and four-class land-cover evaluation.
+- online semantic region diffusion (SRD) during training
 
 
 ## Project layout 
