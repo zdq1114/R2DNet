@@ -1,0 +1,47 @@
+base_config: ../_base.yaml
+
+data:
+  dataset_name: france
+  label_source: esa_worldcover_2021_native
+  train_csv: data/france/csv/france_all.csv
+  val_csv: data/france/csv/france_all.csv
+  chip_size: 256
+  chips_per_tile: 50
+  num_workers: 4
+  source_band_count: 5
+  input_bands: 4
+  input_band_indices: [1, 2, 3, 4]
+  rgb_channel_indices: [0, 1, 2]
+  image_mean: [105.08, 110.87, 101.82, 106.38]
+  image_std: [52.17, 45.38, 44.0, 39.69]
+  raw_class_codes: [10, 20, 30, 40, 50, 60, 70, 80, 90, 95, 100]
+  raw_ignore_codes: [0, 255]
+  raw_to_class: {}
+  class_names:
+    [tree_cover, shrubland, grassland, cropland, built_up,
+     bare_sparse_vegetation, snow_ice, permanent_water,
+     herbaceous_wetland, mangroves, moss_lichen]
+  class_colors:
+    {10: [0, 100, 0], 20: [255, 190, 35], 30: [255, 255, 75],
+     40: [240, 150, 255], 50: [255, 127, 127], 60: [180, 180, 180],
+     70: [240, 240, 240], 80: [0, 100, 200], 90: [0, 150, 160],
+     95: [0, 207, 117], 100: [250, 230, 160]}
+  prediction_code_to_target4:
+    {10: 1, 20: 2, 30: 2, 40: 2, 50: 0, 60: 2,
+     80: 3, 90: 2, 95: 1, 100: 2}
+  reference_to_target4:
+    {1: 0, 2: 0, 3: 0, 4: 2, 5: 3, 6: 1,
+     7: 1, 8: 1, 9: 2, 10: 2, 11: 2, 12: 2}
+  reference_ignore_codes: [0, 13, 14, 15, 16, 17, 18, 19, 255]
+  ignore_index: -100
+  random_flip: true
+  allow_reference_crs_mismatch: false
+
+model:
+  num_classes: 11
+
+srd:
+  rrg_cache_dir: outputs/rrg_cache/france/fastslic_global_1nn
+
+train:
+  output_dir: outputs/france/r2dnet

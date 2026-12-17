@@ -1,0 +1,59 @@
+# Dataset-independent R2DNet architecture and optimization settings.
+seed: 42
+
+model:
+  architecture_name: r2dnet
+  backbone_name: rp_blocks
+  backbone_width: 64
+  backbone_depth: 5
+  backbone_ratios: [1.0, 0.5, 0.25]
+  backbone_bn_momentum: 0.1
+  dense_dim: 128
+  segmentation_head_kernel_size: 3
+
+regions:
+  backend: fastslic
+  fastslic_num_components: 256
+  fastslic_compactness: 5.0
+  fastslic_min_size_factor: 0.25
+  fastslic_avx2: false
+  rgb_value_min: 0.0
+  rgb_value_max: 255.0
+  erosion_radius: 2
+  segment_batch_size: 4
+  region_postprocess_workers: 1
+
+srd:
+  warmup_epochs: 10
+  warmup_supervision: reliable_region_mce
+  diffusion_steps: 3
+  base_radius: 4
+  threshold_hidden_dim: 16
+  threshold_max_scale: 2.0
+  threshold_mode: dynamic
+  fixed_threshold: 0.5
+  diffusion_scope: neighborhood
+  soft_binarization_slope: 20.0
+  seed_method: rrg_cache
+  seed_stride: 8
+  seed_boundary_radius: 2
+  smoothness_weight: 0.1
+  coarse_ce_weight: 0.5
+  reliable_mce_weight: 1.0
+  reliable_mce_include_smoothness: false
+  strategy_seed_weight: 1.0
+  strategy_consistency_weight: 1.0
+  class_balance_power: 0.5
+
+train:
+  epochs: 100
+  batch_size: 16
+  learning_rate: 0.001
+  strategy_learning_rate: 0.001
+  weight_decay: 0.001
+  momentum: 0.9
+  poly_power: 0.9
+  amp: true
+  grad_clip_norm: 1.0
+  log_interval: 20
+  save_interval: 20
