@@ -53,9 +53,8 @@ and high-resolution Chesapeake Conservancy land-cover references. Experiments
 are provided for Delaware (DE), Maryland (MD), New York (NY), Pennsylvania
 (PA), Virginia (VA), and West Virginia (WV).
 
-- **High-resolution imagery:** NAIP RGB-NIR aerial imagery.
-- **Weak supervision:** NLCD land-cover labels.
-- **Evaluation reference:** Chesapeake Conservancy high-resolution labels.
+- **High-resolution imagery:** 1-m NAIP RGB-NIR aerial imagery.
+- **Weak supervision:** 30-m NLCD land-cover labels.
 - **Download:** [Chesapeake Land Cover on LILA BC](https://lila.science/datasets/chesapeakelandcover).
 
 ### Poland
@@ -67,9 +66,9 @@ supervision, and aligned high-resolution land-cover references. The network
 is trained on the native ESA WorldCover classes; the common four-class mapping
 is applied only during evaluation.
 
-- **High-resolution imagery:** RGB aerial or satellite image tiles.
-- **Weak supervision:** ESA WorldCover labels.
-- **Evaluation reference:** aligned high-resolution land-cover labels.
+- **High-resolution imagery:** 0.25-m or 0.5-m RGB aerial or satellite image
+  tiles, depending on the source region.
+- **Weak supervision:** 10-m ESA WorldCover labels.
 - **Download:** [Poland dataset](https://drive.google.com/file/d/1qz1r5IQ-bkpUJN52GeGwvCFcbsaRu1Gs/view?usp=sharing).
 
 ### France
@@ -81,9 +80,8 @@ Each source image contains RGB, NIR, and DSM bands; R2DNet reads the first four
 RGB-NIR bands and excludes DSM. ESA WorldCover 2021 provides the coarse weak
 supervision.
 
-- **High-resolution imagery:** FLAIR RGB-NIR aerial imagery.
-- **Weak supervision:** ESA WorldCover 2021 labels.
-- **Evaluation reference:** FLAIR high-resolution land-cover masks.
+- **High-resolution imagery:** 0.2-m FLAIR RGB-NIR aerial imagery.
+- **Weak supervision:** 10-m ESA WorldCover 2021 labels.
 - **Download:** [FLAIR](https://ignf.github.io/FLAIR/) and [ESA WorldCover](https://esa-worldcover.org/).
 
 ## Data manifests
