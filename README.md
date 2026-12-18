@@ -82,7 +82,7 @@ supervision.
 
 - **High-resolution imagery:** 0.2-m FLAIR RGB-NIR aerial imagery.
 - **Weak supervision:** 10-m ESA WorldCover 2021 labels.
-- **Download:** [FLAIR](https://ignf.github.io/FLAIR/) and [ESA WorldCover](https://esa-worldcover.org/).
+- **Download:** [France Dataset](https://drive.google.com/file/d/1bq2UTYYtNb9E1BDpBltnVm9qPcRAuAl2/view?usp=sharing).
 
 ## Data manifests
 
