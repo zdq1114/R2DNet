@@ -177,7 +177,5 @@ python scripts/tools/summarize_inference_metrics.py \
 PYTHONPATH=src python -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
-## License
-
-No license has been selected yet. Add the intended license before publishing
-the repository.
+## Acknowledgement
+The backbone model is adapted from [L2HNet] (https://github.com/LiZhuoHong/Paraformer). We thank the authors for their work and contribution.
