@@ -178,4 +178,4 @@ PYTHONPATH=src python -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
 ## Acknowledgement
-The backbone model is adapted from [L2HNet] (https://github.com/LiZhuoHong/Paraformer). We thank the authors for their work and contribution.
+The backbone model is adapted from [L2HNet](https://github.com/LiZhuoHong/Paraformer). We thank the authors for their work and contribution.
